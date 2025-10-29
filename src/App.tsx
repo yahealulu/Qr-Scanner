@@ -19,14 +19,14 @@ const App = () => (
       <BrowserRouter>
         <Navigation />
         <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/" element={
+          <Route path="/qr/login" element={<Login />} />
+          <Route path="/qr/" element={
             <ProtectedRoute>
               <Index />
             </ProtectedRoute>
           } />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
+          <Route path="/qr/*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

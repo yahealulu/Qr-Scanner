@@ -24,12 +24,12 @@ const Index = () => {
     try {
       await apiLogout();
       toast.success("Logged out successfully");
-      navigate("/login");
+      navigate("/qr/login");
     } catch (error) {
       console.error("Logout error:", error);
       toast.error("Error logging out");
       // Still navigate to login even if API call fails
-      navigate("/login");
+      navigate("/qr/login");
     }
   };
 

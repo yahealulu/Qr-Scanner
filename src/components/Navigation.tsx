@@ -5,10 +5,10 @@ const Navigation = () => {
   return (
     <div className="flex gap-2 p-4">
       <Button variant="outline" asChild>
-        <Link to="/">Home</Link>
+        <Link to="/qr">Home</Link>
       </Button>
       <Button variant="outline" asChild>
-        <Link to="/login">Login</Link>
+        <Link to="/qr/login">Login</Link>
       </Button>
     </div>
   );

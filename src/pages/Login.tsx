@@ -68,7 +68,7 @@ const LoginPage = () => {
       });
 
       // Redirect to QR scanner page
-      navigate("/");
+      navigate("/qr");
     } catch (error) {
       console.error("Login error:", error);
       toast({
