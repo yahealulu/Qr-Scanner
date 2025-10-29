@@ -1,5 +1,8 @@
 // Utility functions for authentication and token management
 
+// Use environment variable for base URL, with fallback to localhost
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8088";
+
 // Refresh tokens when access token expires
 export const refreshTokens = async (): Promise<{ access: string; refresh: string } | null> => {
   const refreshToken = localStorage.getItem("refreshToken");
@@ -9,7 +12,7 @@ export const refreshTokens = async (): Promise<{ access: string; refresh: string
   }
 
   try {
-    const response = await fetch("http://192.168.1.85:8088/auth/api/token/refresh/", {
+    const response = await fetch(`${API_BASE_URL}/auth/api/token/refresh/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -63,7 +66,7 @@ export const apiLogout = async (): Promise<boolean> => {
   }
 
   try {
-    const response = await fetch("http://192.168.1.85:8088/auth/api/logout/", {
+    const response = await fetch(`${API_BASE_URL}/auth/api/logout/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

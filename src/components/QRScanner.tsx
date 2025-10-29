@@ -6,6 +6,9 @@ import { Camera, XCircle, CheckCircle, X } from "lucide-react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
 
+// Use environment variable for base URL, with fallback to localhost
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8088";
+
 interface QRScannerProps {
   onScanSuccess: (isCheckedIn: boolean) => void;
 }
@@ -42,7 +45,7 @@ const QRScanner = ({ onScanSuccess }: QRScannerProps) => {
       const uuid = uuidPart[1];
 
       // Send data to backend API with the exact body format
-      const response = await apiFetch("http://192.168.1.85:8088/appointments/api/admin/scanner/scan/", {
+      const response = await apiFetch(`${API_BASE_URL}/appointments/api/admin/scanner/scan/`, {    
         method: "POST",
         headers: {
           "Content-Type": "application/json",

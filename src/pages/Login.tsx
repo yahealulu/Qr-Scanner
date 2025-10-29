@@ -6,6 +6,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useToast } from "@/components/ui/use-toast";
 import { useNavigate } from "react-router-dom";
 
+// Use environment variable for base URL, with fallback to localhost
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8088";
+
 interface LoginResponse {
   refresh: string;
   access: string;
@@ -33,7 +36,7 @@ const LoginPage = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://192.168.1.85:8088/auth/api/login/?actor=managed-scanner", {
+      const response = await fetch(`${API_BASE_URL}/auth/api/login/?actor=managed-scanner`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
